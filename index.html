@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOGA Nusantara — Katalog Tanaman Obat Keluarga</title>
+  <meta name="description" content="Katalog minimalis Tanaman Obat Keluarga (TOGA) Indonesia: Temulawak, Sereh, Jahe, Kunyit, dan Lidah Buaya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar Sticky Minimalis -->
+  <header class="sticky top-0 z-50 bg-[#F8FAF9]/90 backdrop-blur-md border-b border-[#1B4332]/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif-display text-xl font-bold text-[#1B4332] tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#40916C]"></span>
+        TOGA Nusantara
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#katalog" class="nav-link">Katalog</a>
+        <a href="#keunggulan" class="nav-link">Keunggulan</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2 rounded-lg text-[#1B4332] hover:bg-[#D8F3DC]/60 transition"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#1B4332]/10 px-5 py-4 space-y-3">
+      <a href="#beranda" class="block text-sm font-medium text-[#1B4332] py-1">Beranda</a>
+      <a href="#katalog" class="block text-sm font-medium text-[#334155] hover:text-[#1B4332] py-1">Katalog</a>
+      <a href="#keunggulan" class="block text-sm font-medium text-[#334155] hover:text-[#1B4332] py-1">Keunggulan</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="beranda" class="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 md:pt-28 md:pb-20 text-center">
+      <span class="reveal inline-block px-4 py-1.5 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-semibold tracking-wider uppercase mb-6">
+        Apotek Hidup Minimalis
+      </span>
+      <h1 class="reveal font-serif-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#1B4332] leading-tight max-w-3xl mx-auto">
+        Kenali Kebaikan Alami dari Tanaman Obat Keluarga
+      </h1>
+      <p class="reveal reveal-delay-1 mt-6 text-base sm:text-lg text-[#334155]/90 max-w-2xl mx-auto leading-relaxed">
+        Panduan ringkas mengenai ciri, manfaat, dan cara pengolahan herbal tradisional Indonesia untuk menunjang gaya hidup sehat langsung dari pekarangan rumah.
+      </p>
+      <div class="reveal reveal-delay-2 mt-10 flex justify-center">
+        <a href="#katalog" class="btn-primary btn-arrow inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold">
+          Jelajahi Katalog
+          <span class="toga-card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section Katalog -->
+    <section id="katalog" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 md:py-20">
+      <div class="reveal mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs font-semibold tracking-wider uppercase text-[#40916C] mb-2">Koleksi Pilihan</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#1B4332]">Katalog Tanaman</h2>
+          <p id="catalog-count" class="text-sm text-[#64748B] mt-2">Menampilkan 5 tanaman</p>
+        </div>
+
+        <!-- Fitur Pencarian -->
+        <div class="w-full md:w-96">
+          <label for="catalog-search" class="sr-only">Cari tanaman obat keluarga</label>
+          <div class="relative">
+            <svg class="w-5 h-5 text-[#40916C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="catalog-search"
+              type="text"
+              placeholder="Cari tanaman, nama ilmiah, atau manfaat..."
+              autocomplete="off"
+              class="search-input w-full pl-11 pr-10 py-3 rounded-full bg-white border border-[#1B4332]/15 text-sm text-[#1B4332] placeholder:text-[#64748B]"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Hapus pencarian"
+              class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#1B4332] p-1 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Katalog (5 Tanaman) -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Kartu 1: Temulawak -->
+        <a
+          href="temulawak.html"
+          data-name="temulawak"
+          data-scientific="curcuma xanthorrhiza"
+          data-tags="daya tahan pencernaan hati rimpang jamu nafsu makan"
+          class="toga-card reveal group rounded-2xl border border-[#1B4332]/10 overflow-hidden flex flex-col"
+        >
+          <div class="overflow-hidden aspect-[16/10] bg-[#D8F3DC]/40">
+            <img
+              src="https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=1000&q=80"
+              alt="Rimpang dan irisan segar tanaman Temulawak (Curcuma xanthorrhiza)"
+              data-fallback-label="Temulawak"
+              class="toga-card-img w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-medium">Daya Tahan</span>
+              <span class="px-3 py-1 rounded-full bg-[#F8FAF9] border border-[#40916C]/25 text-[#40916C] text-xs font-medium">Pencernaan</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1B4332]">Temulawak</h3>
+            <p class="text-sm italic text-[#40916C] mt-0.5 mb-3">Curcuma xanthorrhiza</p>
+            <p class="text-sm text-[#334155] leading-relaxed mb-6 flex-1">
+              Rimpang asli Indonesia yang kaya kurkuminoid untuk membantu menjaga kesehatan hati, nafsu makan, dan kebugaran tubuh.
+            </p>
+            <div class="text-sm font-semibold text-[#1B4332] flex items-center gap-1.5">
+              Lihat Detail
+              <span class="toga-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Kartu 2: Sereh -->
+        <a
+          href="sereh.html"
+          data-name="sereh serai"
+          data-scientific="cymbopogon citratus"
+          data-tags="relaksasi aromaterapi hangat seduhan sitrus stres"
+          class="toga-card reveal reveal-delay-1 group rounded-2xl border border-[#1B4332]/10 overflow-hidden flex flex-col"
+        >
+          <div class="overflow-hidden aspect-[16/10] bg-[#D8F3DC]/40">
+            <img
+              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1000&q=80"
+              alt="Batang segar tanaman Sereh (Cymbopogon citratus)"
+              data-fallback-label="Sereh"
+              class="toga-card-img w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-medium">Relaksasi</span>
+              <span class="px-3 py-1 rounded-full bg-[#F8FAF9] border border-[#40916C]/25 text-[#40916C] text-xs font-medium">Aromaterapi</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1B4332]">Sereh</h3>
+            <p class="text-sm italic text-[#40916C] mt-0.5 mb-3">Cymbopogon citratus</p>
+            <p class="text-sm text-[#334155] leading-relaxed mb-6 flex-1">
+              Tanaman beraroma sitrus segar yang populer sebagai seduhan penghangat tubuh, pereda stres ringan, dan penyegar alami.
+            </p>
+            <div class="text-sm font-semibold text-[#1B4332] flex items-center gap-1.5">
+              Lihat Detail
+              <span class="toga-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Kartu 3: Jahe -->
+        <a
+          href="jahe.html"
+          data-name="jahe"
+          data-scientific="zingiber officinale"
+          data-tags="menghangatkan mual tenggorokan rimpang wedang imunitas"
+          class="toga-card reveal reveal-delay-2 group rounded-2xl border border-[#1B4332]/10 overflow-hidden flex flex-col"
+        >
+          <div class="overflow-hidden aspect-[16/10] bg-[#D8F3DC]/40">
+            <img
+              src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1000&q=80"
+              alt="Rimpang Jahe segar (Zingiber officinale)"
+              data-fallback-label="Jahe"
+              class="toga-card-img w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-medium">Penghangat</span>
+              <span class="px-3 py-1 rounded-full bg-[#F8FAF9] border border-[#40916C]/25 text-[#40916C] text-xs font-medium">Anti-Mual</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1B4332]">Jahe</h3>
+            <p class="text-sm italic text-[#40916C] mt-0.5 mb-3">Zingiber officinale</p>
+            <p class="text-sm text-[#334155] leading-relaxed mb-6 flex-1">
+              Rimpang aromatik pedas hangat yang dikenal luas untuk melegakan tenggorokan, mengurangi mual, dan menghangatkan badan.
+            </p>
+            <div class="text-sm font-semibold text-[#1B4332] flex items-center gap-1.5">
+              Lihat Detail
+              <span class="toga-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Kartu 4: Kunyit -->
+        <a
+          href="kunyit.html"
+          data-name="kunyit"
+          data-scientific="curcuma longa"
+          data-tags="antiinflamasi antioksidan kulit jamu pencernaan kurkumin"
+          class="toga-card reveal group rounded-2xl border border-[#1B4332]/10 overflow-hidden flex flex-col"
+        >
+          <div class="overflow-hidden aspect-[16/10] bg-[#D8F3DC]/40">
+            <img
+              src="https://images.unsplash.com/photo-1615485500834-bc10199bc727?auto=format&fit=crop&w=1000&q=80"
+              alt="Rimpang dan bubuk Kunyit alami (Curcuma longa)"
+              data-fallback-label="Kunyit"
+              class="toga-card-img w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-medium">Antiinflamasi</span>
+              <span class="px-3 py-1 rounded-full bg-[#F8FAF9] border border-[#40916C]/25 text-[#40916C] text-xs font-medium">Antioksidan</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1B4332]">Kunyit</h3>
+            <p class="text-sm italic text-[#40916C] mt-0.5 mb-3">Curcuma longa</p>
+            <p class="text-sm text-[#334155] leading-relaxed mb-6 flex-1">
+              Rimpang berwarna kuning jingga cerah dengan kandungan kurkumin tinggi untuk meredakan peradangan dan menjaga kesehatan tubuh.
+            </p>
+            <div class="text-sm font-semibold text-[#1B4332] flex items-center gap-1.5">
+              Lihat Detail
+              <span class="toga-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Kartu 5: Lidah Buaya -->
+        <a
+          href="lidah-buaya.html"
+          data-name="lidah buaya aloe vera"
+          data-scientific="aloe vera"
+          data-tags="kulit rambut hidrasi gel luka bakar pencernaan menyejukkan"
+          class="toga-card reveal reveal-delay-1 group rounded-2xl border border-[#1B4332]/10 overflow-hidden flex flex-col"
+        >
+          <div class="overflow-hidden aspect-[16/10] bg-[#D8F3DC]/40">
+            <img
+              src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=1000&q=80"
+              alt="Tanaman Lidah Buaya segar (Aloe vera)"
+              data-fallback-label="Lidah Buaya"
+              class="toga-card-img w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-medium">Perawatan Kulit</span>
+              <span class="px-3 py-1 rounded-full bg-[#F8FAF9] border border-[#40916C]/25 text-[#40916C] text-xs font-medium">Hidrasi</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#1B4332]">Lidah Buaya</h3>
+            <p class="text-sm italic text-[#40916C] mt-0.5 mb-3">Aloe vera</p>
+            <p class="text-sm text-[#334155] leading-relaxed mb-6 flex-1">
+              Tanaman sukulen kaya gel bening yang menyejukkan untuk perawatan kulit, rambut, dan minuman penyegar alami.
+            </p>
+            <div class="text-sm font-semibold text-[#1B4332] flex items-center gap-1.5">
+              Lihat Detail
+              <span class="toga-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Empty State Pencarian -->
+      <div id="empty-search-state" class="hidden text-center py-14 px-6 bg-white rounded-2xl border border-[#1B4332]/10 mt-6">
+        <p class="font-serif-display text-2xl font-bold text-[#1B4332] mb-2">Tanaman tidak ditemukan</p>
+        <p class="text-sm text-[#64748B] mb-6">Coba gunakan kata kunci lain seperti "jahe", "kulit", atau "relaksasi".</p>
+        <button id="reset-empty-btn" type="button" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold">
+          Tampilkan Semua Tanaman
+        </button>
+      </div>
+    </section>
+
+    <!-- Section Keunggulan Singkat -->
+    <section id="keunggulan" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 border-t border-[#1B4332]/10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="reveal">
+          <div class="w-10 h-10 rounded-xl bg-[#D8F3DC] text-[#1B4332] flex items-center justify-center font-bold mb-4">01</div>
+          <h3 class="font-serif-display text-xl font-semibold text-[#1B4332] mb-2">Alami &amp; Terjangkau</h3>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            Memanfaatkan bahan segar tanpa pengawet sintetis yang mudah ditemukan di pasar atau pekarangan.
+          </p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="w-10 h-10 rounded-xl bg-[#D8F3DC] text-[#1B4332] flex items-center justify-center font-bold mb-4">02</div>
+          <h3 class="font-serif-display text-xl font-semibold text-[#1B4332] mb-2">Mudah Ditanam</h3>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            Cocok ditanam di pot kecil, polybag, maupun halaman rumah dengan perawatan yang sangat sederhana.
+          </p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="w-10 h-10 rounded-xl bg-[#D8F3DC] text-[#1B4332] flex items-center justify-center font-bold mb-4">03</div>
+          <h3 class="font-serif-display text-xl font-semibold text-[#1B4332] mb-2">Berkhasiat Harian</h3>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            Mendukung rutinitas minuman herbal hangat dan perawatan alami untuk kenyamanan tubuh sehari-hari.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Minimalis -->
+  <footer class="bg-[#1B4332] text-[#D8F3DC] py-10 mt-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p>&copy; <span id="current-year">2026</span> <strong class="text-white">TOGA Nusantara</strong>. Edukasi Tanaman Obat Keluarga.</p>
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="index.html" class="hover:text-white transition">Beranda</a>
+        <a href="temulawak.html" class="hover:text-white transition">Temulawak</a>
+        <a href="sereh.html" class="hover:text-white transition">Sereh</a>
+        <a href="jahe.html" class="hover:text-white transition">Jahe</a>
+        <a href="kunyit.html" class="hover:text-white transition">Kunyit</a>
+        <a href="lidah-buaya.html" class="hover:text-white transition">Lidah Buaya</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

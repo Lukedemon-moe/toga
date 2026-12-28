@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kunyit — TOGA Nusantara</title>
+  <meta name="description" content="Informasi lengkap Kunyit (Curcuma longa): deskripsi, manfaat, dan cara pengolahan herbal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#F8FAF9]/90 backdrop-blur-md border-b border-[#1B4332]/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif-display text-xl font-bold text-[#1B4332] tracking-tight flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#40916C]"></span>
+        TOGA Nusantara
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="temulawak.html" class="nav-link">Temulawak</a>
+        <a href="sereh.html" class="nav-link">Sereh</a>
+        <a href="jahe.html" class="nav-link">Jahe</a>
+        <a href="kunyit.html" class="nav-link active">Kunyit</a>
+        <a href="lidah-buaya.html" class="nav-link">Lidah Buaya</a>
+      </nav>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2 rounded-lg text-[#1B4332] hover:bg-[#D8F3DC]/60 transition"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-[#1B4332]/10 px-5 py-4 space-y-3">
+      <a href="index.html" class="block text-sm font-medium text-[#334155]">Beranda</a>
+      <a href="temulawak.html" class="block text-sm font-medium text-[#334155]">Temulawak</a>
+      <a href="sereh.html" class="block text-sm font-medium text-[#334155]">Sereh</a>
+      <a href="jahe.html" class="block text-sm font-medium text-[#334155]">Jahe</a>
+      <a href="kunyit.html" class="block text-sm font-medium text-[#1B4332]">Kunyit</a>
+      <a href="lidah-buaya.html" class="block text-sm font-medium text-[#334155]">Lidah Buaya</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto px-5 sm:px-8 py-10 md:py-14 w-full">
+    <a href="index.html#katalog" class="inline-flex items-center gap-2 text-sm font-medium text-[#40916C] hover:text-[#1B4332] transition mb-8">
+      ← Kembali ke Katalog
+    </a>
+
+    <!-- Header Detail -->
+    <section class="reveal grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-14">
+      <div class="md:col-span-6 overflow-hidden rounded-2xl border border-[#1B4332]/10 bg-[#D8F3DC]/40 aspect-[4/3]">
+        <img
+          src="https://images.unsplash.com/photo-1615485500834-bc10199bc727?auto=format&fit=crop&w=1000&q=80"
+          alt="Rimpang Kunyit segar dan bubuk"
+          data-fallback-label="Kunyit"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="md:col-span-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#D8F3DC] text-[#1B4332] text-xs font-semibold mb-4">
+          Rimpang Antioksidan
+        </span>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1B4332]">Kunyit</h1>
+        <p class="text-lg italic text-[#40916C] mt-1 mb-4">Curcuma longa</p>
+        <p class="text-[#334155] leading-relaxed">Rimpang berwarna kuning jingga cerah yang menjadi bahan utama jamu tradisional Indonesia karena kandungan kurkumin dan antioksidannya yang tinggi.</p>
+      </div>
+    </section>
+
+    <!-- 1. Deskripsi -->
+    <section class="reveal bg-white rounded-2xl border border-[#1B4332]/10 p-6 sm:p-8 mb-8">
+      <h2 class="font-serif-display text-2xl font-bold text-[#1B4332] mb-4">Deskripsi Tanaman</h2>
+      <p class="text-[#334155] leading-relaxed mb-4">Kunyit termasuk keluarga jahe-jahean (Zingiberaceae) dengan daun lebar berwarna hijau segar. Rimpangnya berukuran ramping dengan warna oranye terang yang khas ketika dibelah.</p>
+      <p class="text-[#334155] leading-relaxed">Kunyit sangat tahan terhadap iklim tropis dan cocok dibudidayakan di pekarangan rumah. Senyawa aktif utamanya yaitu <strong>kurkumin</strong> dan minyak atsiri alami.</p>
+    </section>
+
+    <!-- 2. Manfaat -->
+    <section class="reveal mb-8">
+      <h2 class="font-serif-display text-2xl font-bold text-[#1B4332] mb-5">Manfaat Utama</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-[#1B4332]/10 p-5">
+          <h3 class="font-semibold text-[#1B4332] mb-1">Sifat Antiinflamasi Alami</h3>
+          <p class="text-sm text-[#334155]">Kurkumin membantu meredakan peradangan ringan dalam tubuh.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#1B4332]/10 p-5">
+          <h3 class="font-semibold text-[#1B4332] mb-1">Kaya Antioksidan</h3>
+          <p class="text-sm text-[#334155]">Membantu melindungi sel-sel tubuh dari paparan radikal bebas.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#1B4332]/10 p-5">
+          <h3 class="font-semibold text-[#1B4332] mb-1">Mendukung Pencernaan</h3>
+          <p class="text-sm text-[#334155]">Secara tradisional digunakan untuk membantu menjaga kenyamanan lambung.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-[#1B4332]/10 p-5">
+          <h3 class="font-semibold text-[#1B4332] mb-1">Menunjang Kesehatan Kulit</h3>
+          <p class="text-sm text-[#334155]">Antioksidan di dalamnya turut mendukung regenerasi dan kecerahan kulit.</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-[#64748B] italic">
+        *Catatan: Informasi ini bersifat edukasi herbal dan bukan pengganti diagnosis atau saran medis profesional.
+      </p>
+    </section>
+
+    <!-- 3. Cara Pengolahan -->
+    <section class="reveal bg-white rounded-2xl border border-[#1B4332]/10 p-6 sm:p-8 mb-12">
+      <h2 class="font-serif-display text-2xl font-bold text-[#1B4332] mb-4">Cara Pengolahan (Jamu Kunyit Asam)</h2>
+      <div class="bg-[#D8F3DC]/40 rounded-xl p-4 mb-6 text-sm text-[#1B4332]">
+        <strong>Bahan:</strong> 60 g kunyit segar, 30 g asam jawa tanpa biji, 500 ml air bersih, 2 sdm gula aren atau madu (2 porsi).
+      </div>
+      <ol class="list-decimal list-inside space-y-3 text-sm sm:text-base text-[#334155] leading-relaxed">
+        <li>Cuci bersih dan kupas kunyit, lalu iris tipis atau parut halus.</li>
+        <li>Rebus kunyit bersama 500 ml air selama <strong>10–15 menit</strong> dengan api sedang.</li>
+        <li>Masukkan asam jawa dan gula aren, aduk hingga larut sempurna.</li>
+        <li>Matikan api, diamkan sejenak lalu saring ampasnya.</li>
+        <li>Sajikan hangat maupun dingin sesuai selera.</li>
+      </ol>
+    </section>
+
+    <!-- Navigasi Antar Tanaman -->
+    <nav class="reveal border-t border-[#1B4332]/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="jahe.html" class="text-sm font-medium text-[#64748B] hover:text-[#1B4332] transition">
+        ← Sebelumnya: Jahe
+      </a>
+      <a href="lidah-buaya.html" class="btn-primary btn-arrow inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold">
+        Selanjutnya: Lidah Buaya
+        <span class="toga-card-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="bg-[#1B4332] text-[#D8F3DC] py-8 mt-auto">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 text-center text-sm">
+      &copy; <span id="current-year">2026</span> <strong class="text-white">TOGA Nusantara</strong>.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
